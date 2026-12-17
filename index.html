@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<!-- Vercel Web Analytics: anonymous page-view counts, no cookies. Loads only on the deployed site,
+     and never sees anything from the files you drop in (they stay in this tab). -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  if (!/^(localhost|127\.0\.0\.1)$|claude|claudeusercontent/.test(location.hostname)) {
+    const s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js'; document.head.append(s);
+  }
+</script>
+<title>Wrapped, extended</title>
+<meta name="claude:search" content="A page that turns a Spotify or Apple Music data download into a long paper receipt of your year in music. Drop the zip and a little printer feeds the receipt out line by line, with sound, showing the stats Wrapped skips: listening by hour, most-skipped songs, a ghosted song, the longest session. Tap any section to tear it off and see more. Cobalt ink on paper over a soft blush ground, in a typewriter receipt face.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Direction: the page is the object, a shop receipt. Two inks: cobalt on paper, over a blush ground. Mobile first. */
+:root{color-scheme:dark;--bg:#121212;--card:#181818;--card2:#242424;--line:#2a2a2a;--text:#fff;--sub:#b3b3b3;--accent:#f06fa8;--accent-ink:#1a0710;
+--field:#242424;--on-bg:#fff;--paper:#f6f5f1;--paper2:#ebe8e1;--ink:#1b1b1b;--soft:#5d5a55;
+--ui:Figtree,"Helvetica Neue",Arial,sans-serif;--mono:"Courier Prime",ui-monospace,Menlo,monospace;
+--step-small:clamp(.8125rem,.8rem + .1vw,.875rem);--step-body:clamp(1rem,.97rem + .15vw,1.0625rem);--step-lead:clamp(1.1875rem,1.1rem + .4vw,1.375rem);--step-head:clamp(2rem,1.2rem + 3.4vw,3.75rem);--step-display:clamp(2.125rem,1.2rem + 4.4vw,3.75rem);
+--m:clamp(16px,3vw,32px);--ease:cubic-bezier(.16,1,.3,1);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+/* a colour wash at the top of the page that fades into the dark, the way a music app's page header does */
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--step-body)/1.6 var(--ui);overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:absolute;inset:0 0 auto;height:min(560px,80vh);background:linear-gradient(#6b2a4a 0%,#3a1a2b 45%,var(--bg) 100%);z-index:-1;pointer-events:none}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button,input,select{font:inherit;touch-action:manipulation}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 var(--step-body)/1 var(--ui);letter-spacing:.01em;cursor:pointer;text-decoration:none;transition:transform .15s var(--ease),background .15s}
+.btn:hover{transform:scale(1.04);background:#f585b6}.btn:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Drawings in one flat language: cobalt shapes, paper fills, blush field -->
+  <symbol id="d-phone" viewBox="0 0 240 300"><rect width="240" height="300" style="fill:var(--cover,#f06fa8)"/><rect x="62" y="28" width="116" height="236" rx="18" fill="#121212"/><rect x="70" y="46" width="100" height="200" rx="6" fill="#f6f5f1"/><rect x="80" y="62" width="60" height="8" fill="#121212"/><g fill="#2e2e2e"><rect x="80" y="88" width="80" height="6"/><rect x="80" y="104" width="64" height="6"/><rect x="80" y="120" width="72" height="6"/></g><rect x="80" y="148" width="80" height="30" fill="#121212"/><rect x="88" y="160" width="46" height="6" fill="#f6f5f1"/><circle cx="150" cy="163" r="5" fill="#f6f5f1"/><rect x="80" y="196" width="56" height="6" fill="#2e2e2e"/><rect x="104" y="252" width="32" height="5" rx="2.5" fill="#f6f5f1"/></symbol>
+  <symbol id="d-wait" viewBox="0 0 240 300"><rect width="240" height="300" style="fill:var(--cover,#f06fa8)"/><rect x="40" y="64" width="160" height="176" fill="#f6f5f1"/><rect x="40" y="64" width="160" height="38" fill="#121212"/><rect x="72" y="50" width="10" height="30" fill="#2e2e2e"/><rect x="158" y="50" width="10" height="30" fill="#2e2e2e"/><path d="M56 118l22 22M78 118l-22 22M92 118l22 22M114 118l-22 22M128 118l22 22M150 118l-22 22M164 118l22 22M186 118l-22 22M56 154l22 22M78 154l-22 22" stroke="#121212" stroke-width="5"/><circle cx="139" cy="165" r="13" fill="none" stroke="#121212" stroke-width="5"/><g fill="#2e2e2e"><rect x="162" y="158" width="18" height="14"/><rect x="56" y="196" width="18" height="14"/><rect x="92" y="196" width="18" height="14"/></g></symbol>
+  <symbol id="d-zip" viewBox="0 0 240 300"><rect width="240" height="300" style="fill:var(--cover,#f06fa8)"/><path d="M52 92h50l14 16h72v128H52z" fill="#121212"/><rect x="52" y="122" width="136" height="114" fill="#2e2e2e"/><g fill="#f6f5f1"><rect x="112" y="122" width="16" height="10"/><rect x="112" y="142" width="16" height="10"/><rect x="112" y="162" width="16" height="10"/><rect x="108" y="180" width="24" height="30"/></g><rect x="114" y="192" width="12" height="10" fill="#121212"/></symbol>
+  <symbol id="d-drop" viewBox="0 0 240 300"><rect width="240" height="300" style="fill:var(--cover,#f06fa8)"/><rect x="58" y="150" width="124" height="120" fill="#f6f5f1"/><g fill="#121212"><rect x="96" y="44" width="48" height="60"/><path d="M80 104h80l-40 40z"/></g><g fill="#2e2e2e"><rect x="74" y="190" width="92" height="7"/><rect x="74" y="208" width="70" height="7"/><rect x="74" y="226" width="82" height="7"/></g></symbol>
+  <symbol id="d-receipt" viewBox="0 0 240 300"><rect width="240" height="300" style="fill:var(--cover,#f06fa8)"/><path d="M66 24h108v236l-9 10-9-10-9 10-9-10-9 10-9-10-9 10-9-10-9 10-9-10-9 10-9-10z" fill="#f6f5f1"/><rect x="86" y="44" width="68" height="9" fill="#121212"/><g fill="#2e2e2e"><rect x="82" y="72" width="46" height="5"/><rect x="138" y="72" width="20" height="5"/><rect x="82" y="86" width="52" height="5"/><rect x="144" y="86" width="14" height="5"/><rect x="82" y="100" width="40" height="5"/><rect x="138" y="100" width="20" height="5"/></g><g fill="#121212"><rect x="82" y="124" width="5" height="40"/><rect x="92" y="138" width="5" height="26"/><rect x="102" y="116" width="5" height="48"/><rect x="112" y="146" width="5" height="18"/><rect x="122" y="130" width="5" height="34"/><rect x="132" y="150" width="5" height="14"/><rect x="142" y="120" width="5" height="44"/><rect x="152" y="140" width="5" height="24"/></g><g fill="#121212"><rect x="86" y="212" width="3" height="28"/><rect x="93" y="212" width="6" height="28"/><rect x="103" y="212" width="2" height="28"/><rect x="109" y="212" width="5" height="28"/><rect x="118" y="212" width="3" height="28"/><rect x="125" y="212" width="7" height="28"/><rect x="136" y="212" width="2" height="28"/><rect x="142" y="212" width="5" height="28"/><rect x="151" y="212" width="3" height="28"/></g></symbol>
+  <symbol id="d-tear" viewBox="0 0 240 300"><rect width="240" height="300" style="fill:var(--cover,#f06fa8)"/><path d="M66 24h108v100l-9 8-9-8-9 8-9-8-9 8-9-8-9 8-9-8-9 8-9-8-9 8-9-8z" fill="#f6f5f1"/><g transform="rotate(-8 120 200)"><path d="M70 160l9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8 9-8 9 8v70l-9 8-9-8-9 8-9-8-9 8-9-8-9 8-9-8-9 8-9-8-9 8-9-8-9 8z" fill="#f6f5f1"/><rect x="88" y="180" width="64" height="8" fill="#121212"/><rect x="88" y="198" width="44" height="5" fill="#2e2e2e"/><rect x="88" y="210" width="56" height="5" fill="#2e2e2e"/></g><g fill="#2e2e2e"><rect x="84" y="44" width="56" height="7"/><rect x="84" y="62" width="44" height="5"/><rect x="84" y="76" width="64" height="5"/></g></symbol>
+  <symbol id="d-record" viewBox="0 0 120 120"><rect width="120" height="120" style="fill:var(--cover,#f06fa8)"/><circle cx="60" cy="60" r="46" fill="#121212"/><circle cx="60" cy="60" r="34" fill="none" stroke="#2e2e2e" stroke-width="2"/><circle cx="60" cy="60" r="24" fill="none" stroke="#2e2e2e" stroke-width="2"/><circle cx="60" cy="60" r="13" fill="#f06fa8"/><circle cx="60" cy="60" r="3" fill="#121212"/></symbol>
+  <symbol id="d-roll" viewBox="0 0 300 400"><rect width="300" height="400" fill="#121212"/><rect x="40" y="40" width="220" height="70" rx="35" fill="#2e2e2e"/><ellipse cx="60" cy="75" rx="20" ry="35" fill="#f6f5f1"/><ellipse cx="60" cy="75" rx="8" ry="14" fill="#121212"/><path d="M70 110h170v250l-10 12-10-12-10 12-10-12-10 12-10-12-10 12-10-12-10 12-10-12-10 12-10-12-10 12-10-12-10 12-10-12-10 12z" fill="#f6f5f1"/><g fill="#121212"><rect x="96" y="140" width="118" height="10"/><rect x="96" y="170" width="70" height="6"/><rect x="184" y="170" width="30" height="6"/><rect x="96" y="188" width="84" height="6"/><rect x="196" y="188" width="18" height="6"/><rect x="96" y="206" width="60" height="6"/><rect x="184" y="206" width="30" height="6"/></g><g fill="#2e2e2e"><rect x="96" y="236" width="8" height="40"/><rect x="110" y="250" width="8" height="26"/><rect x="124" y="228" width="8" height="48"/><rect x="138" y="258" width="8" height="18"/><rect x="152" y="240" width="8" height="36"/><rect x="166" y="262" width="8" height="14"/><rect x="180" y="232" width="8" height="44"/><rect x="194" y="252" width="8" height="24"/></g></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:10;transition:background .25s ease}
+.top.scrolled{background:var(--bg)}
+.top-in{max-width:1240px;margin:0 auto;height:64px;display:flex;align-items:center;gap:16px;padding:0 16px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px/1 var(--ui);letter-spacing:-.02em;margin-right:auto;min-height:44px}
+.mark svg{width:30px;height:30px;flex:none}
+.top nav{display:none;gap:8px}
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#ffffff14;color:var(--text);font:600 14px/1 var(--ui);text-decoration:none;transition:background .15s}
+.chip:hover{background:#ffffff26}
+.btn-sm{min-height:40px;padding:0 20px;font-size:14px;background:#fff;color:#000}
+.btn-sm:hover{background:#f2f2f2}
+@media(min-width:820px){.top-in{height:72px;padding:0 var(--m);gap:24px}.top nav{display:flex}.mark{margin-right:0}.top nav{margin-right:auto}}
+.hero{padding:8px 16px 0}
+.hero-head{max-width:1100px;margin:0 auto;text-align:center;padding:clamp(24px,6vh,64px) 0 clamp(28px,5vh,48px)}
+.hero-head h1{font-size:clamp(3rem,1rem + 8.4vw,7.5rem);font-weight:900;letter-spacing:-.055em;line-height:.9;color:var(--text)}
+.hero-head .sub{max-width:44ch;margin:20px auto 0;font-size:var(--step-lead);line-height:1.45;color:#e9d8e1}
+@media(min-width:820px){.hero{padding:clamp(24px,6vh,64px) var(--m) 0}}
+/* The receipt is a stack of paper segments. Neighbours touch, so it reads as one strip until a piece is torn off. */
+.receipt{font-family:var(--mono);color-scheme:light;width:min(100%,560px);margin:0 auto;color:var(--ink);font-variant-numeric:tabular-nums}
+.seg{position:relative;background:var(--paper);padding:14px clamp(20px,5vw,52px);transition:transform .55s var(--ease),margin .55s var(--ease)}
+.seg.zt{padding-top:24px;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 8px repeat-x,linear-gradient(#000 0 0) 0 7px/100% 100% no-repeat;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 8px repeat-x,linear-gradient(#000 0 0) 0 7px/100% 100% no-repeat} /* taste-skill-ignore: torn or scalloped paper edge, a mask, never a visible fill */
+.seg.zb{padding-bottom:24px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 8px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 7px) no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 8px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 7px) no-repeat} /* taste-skill-ignore: torn or scalloped paper edge, a mask, never a visible fill */
+.seg.zt.zb{-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 8px repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 8px repeat-x,linear-gradient(#000 0 0) 0 50%/100% calc(100% - 14px) no-repeat;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 8px repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 8px repeat-x,linear-gradient(#000 0 0) 0 50%/100% calc(100% - 14px) no-repeat} /* taste-skill-ignore: torn or scalloped paper edge, a mask, never a visible fill */
+.lead-seg{padding-top:40px}
+.receipt h1{font-size:var(--step-display);text-transform:uppercase;text-align:center;margin:4px 0 14px;line-height:1.02}
+.receipt h1 span{display:block}
+.intro{text-align:center;margin:0 auto 22px;max-width:36ch;font-size:var(--step-small)}
+/* the slot that takes the zip, perforated by round dots */
+.stub{display:grid;justify-items:center;gap:6px;text-align:center;padding:28px 18px;margin:0 calc(-1 * clamp(8px,2vw,16px));background:var(--paper2);cursor:pointer;position:relative;transition:background .25s var(--ease)}
+.stub::before,.stub::after{content:"";position:absolute;left:0;right:0;border-top:4px dotted var(--ink)}
+.stub::before{top:-2px}.stub::after{bottom:-2px}
+.stub:hover,.stub.over{background:#e2dccf}
+.stub b{font-size:var(--step-lead);font-weight:700;line-height:1.25}
+.stub small{font-size:var(--step-small);color:var(--soft)}
+.stub input{position:absolute;width:1px;height:1px;opacity:0}
+.stub:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.status{min-height:1.6em;margin:18px 0 0;text-align:center;font-size:var(--step-small);color:var(--soft)}
+.status.err{color:var(--ink)}
+.status.err{font-weight:600}
+.bar2{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 22px;margin:10px 0 0;font-size:var(--step-small)}
+.bar2 summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:.2em}
+.bar2 summary::-webkit-details-marker{display:none}
+.bar2 summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s var(--ease)}
+.bar2 details[open] summary::after{transform:rotate(-135deg)}
+.settings{flex-basis:100%;order:9}
+.settings[hidden]{display:none}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;margin:6px 0 4px;font-size:var(--step-small);text-align:left}
+.tools label{display:grid;gap:4px}
+.tools select,.tools input[type=number]{height:44px;padding:0 10px;border:0;border-radius:0;background:var(--paper2);color:var(--ink);font-size:16px;width:100%}
+.tools .checks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 20px}
+.tools .check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.tools .check input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+
+.link{background:none;border:0;padding:0 2px;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;cursor:pointer;min-height:44px}
+.link[hidden]{display:none}
+.lead-seg{padding-bottom:30px;padding-top:30px!important}
+.screen{animation:screen-in .45s var(--ease) both}
+.screen[hidden]{display:none}
+@keyframes screen-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.alt{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin:4px 0 0;font-size:var(--step-small)}
+.alt a.link{display:inline-flex;align-items:center}
+.read-line{text-align:center;font-size:var(--step-small);color:var(--soft);margin:10px 0 0}
+.q{font-size:var(--step-lead);text-align:center;text-transform:uppercase;margin:4px 0 10px}
+.hint{text-align:center;font-size:var(--step-small);margin:0 auto 22px;max-width:36ch}
+.money{display:flex;align-items:center;gap:8px;max-width:240px;margin:0 auto;background:var(--paper2);padding:0 16px}
+.money span{font-size:var(--step-lead);font-weight:700}
+.money input{flex:1;height:56px;border:0;background:none;color:var(--ink);font:700 var(--step-lead) var(--mono);width:100%}
+.money input:focus{outline:none}.money:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.go{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 22px;margin:24px 0 4px}
+.go .btn{background:var(--ink);color:var(--paper)}.go .btn:hover{background:#000}
+#s-done .q{margin-bottom:2px}
+.feed:empty,.feed.idle{display:none}
+.printer.idle{margin-bottom:24px}
+
+/* the printer the receipt feeds out of */
+.printer{position:relative;z-index:3;height:60px;margin:30px -14px 0;background:#2a2a2a;border-radius:20px 20px 10px 10px}
+.printer .slot{position:absolute;left:8%;right:8%;bottom:12px;height:8px;border-radius:8px;background:#000}
+.printer .led{position:absolute;right:20px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.printer.on .led{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.feed{position:relative;z-index:2;width:calc(100% - 36px);margin:-20px auto 0}
+.feed.printing{overflow:hidden}
+.rhead{padding-top:34px}
+.sample-note{text-align:center;font-size:var(--step-small);color:var(--soft);margin:14px 0 0}
+</style>
+
+<style>
+/* receipt lines */
+:where(.receipt,.slip) p{margin:0}
+.r-title{font-size:var(--step-lead);text-align:center;font-weight:700;letter-spacing:0;text-transform:uppercase}
+.r-sub{text-align:center;font-size:var(--step-small);margin-top:2px}
+.r-gap{height:14px}
+.r-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;line-height:1.5}
+.r-row span{overflow-wrap:anywhere}
+.r-row b{font-weight:600;text-align:right;flex:none;max-width:64%;overflow-wrap:anywhere}
+.r-item{overflow-wrap:anywhere}
+.r-note{font-size:var(--step-small);color:var(--soft)}
+.r-quip{font-style:italic;margin-top:10px!important;padding-left:14px;position:relative;line-height:1.45}
+.r-quip::before{content:"*";position:absolute;left:0;font-style:normal;font-weight:700}
+.r-subhead{font-weight:600;margin-top:18px!important;margin-bottom:4px!important}
+.r-total{font-size:var(--step-lead);font-weight:500;margin-top:4px}
+.r-bars{display:flex;align-items:flex-end;gap:3px;height:60px;margin:8px 0 4px}
+.r-bars i{flex:1;background:var(--ink)}
+.r-axis{display:flex;justify-content:space-between;font-size:var(--step-small);margin-bottom:8px;color:var(--soft)}
+.r-barcode{margin:20px auto 0;width:78%}
+.r-barcode svg{display:block;width:100%;height:52px;fill:var(--ink)}
+/* each section: a perforation on top, a tappable heading, then its lines */
+.r-sec{cursor:pointer}
+.r-sec::before{content:"";position:absolute;left:clamp(20px,5vw,52px);right:clamp(20px,5vw,52px);top:0;border-top:4px dotted var(--ink)}
+.r-sec.zt::before{display:none}
+.r-open{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin:2px 0 2px;padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
+.r-h{margin:0;font-size:var(--step-body);font-weight:600;letter-spacing:0;line-height:1.3}
+.r-open{font-weight:600}
+.r-open .more{font-size:var(--step-small);color:var(--soft);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.r-open .more::after{content:"";width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+@media(hover:hover){.r-sec:hover .more{color:var(--ink)}}
+.r-sec:active{background:#f1eee8}
+/* a torn piece sits apart from the strip, slightly turned */
+.r-sec.torn{margin:22px 0;transform:translateX(var(--dx,0)) rotate(var(--rot,0deg))}
+.r-sec.torn .more::before{content:"Torn off ·";color:var(--soft)}
+.r-sec.tearing{animation:tug .32s var(--ease)}
+@keyframes tug{30%{transform:translateY(-3px) rotate(-.8deg)}60%{transform:translateY(2px) rotate(.6deg)}}
+
+</style>
+
+<main id="top">
+<header class="top">
+  <div class="top-in">
+    <a class="mark" href="#top" aria-label="Wrapped, extended: back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#f06fa8"/><path d="M10 7h12v16l-2 2-2-2-2 2-2-2-2 2-2-2z" fill="#1a0710"/><rect x="12.5" y="10.5" width="7" height="2" fill="#f06fa8"/><rect x="12.5" y="14.5" width="5" height="2" fill="#f06fa8"/><rect x="12.5" y="18.5" width="6" height="2" fill="#f06fa8"/></svg><span>Wrapped, extended</span></a>
+    <nav aria-label="Sections"><a class="chip" href="#how">How it works</a><a class="chip" href="#reads">What it reads</a><a class="chip" href="#questions">Questions</a></nav>
+    <button class="btn btn-sm" type="button" id="pick">Use my data</button>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="title">
+  <div class="hero-head">
+    <h1 id="title">Your year, on&nbsp;a&nbsp;receipt</h1>
+    <p class="sub">Everything Wrapped left out, printed line by line. Drop in your Spotify or Apple Music data and tear off any part to see more.</p>
+  </div>
+  <div class="receipt" id="receipt">
+    <div class="seg lead-seg zt zb" id="ticket">
+      <div class="screen" id="s-zip">
+        <p class="intro">Your files are never uploaded or saved. They’re read in this tab and gone when you close it.</p>
+        <label class="stub" id="drop" for="file">
+          <b>Drop your data zip here</b>
+          <small>or tap to choose it. Spotify’s .json files or Apple’s Play Activity .csv work too.</small>
+          <input id="file" type="file" accept=".zip,.json,.csv,application/zip,application/json,text/csv" multiple>
+        </label>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="alt"><button class="link" type="button" id="try">See a sample receipt first</button><a class="link" href="#how">How to get your data</a></p>
+      </div>
+
+      <form class="screen" id="s-price" hidden>
+        <h2 class="q" id="price-q">What do you pay a month?</h2>
+        <p class="hint">It goes on the bill at the bottom: what your year cost per hour of listening.</p>
+        <label class="money"><span aria-hidden="true">$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" aria-labelledby="price-q"></label>
+        <div class="go"><button class="btn" type="submit" id="print-mine">Print my receipt</button><button class="link" type="button" id="skip">Skip</button></div>
+        <p class="read-line" id="read-line"></p>
+      </form>
+
+      <div class="screen" id="s-done" hidden>
+        <h2 class="q" id="done-h">Your receipt</h2>
+        <p class="status" id="done-status" role="status" aria-live="polite"></p>
+        <div class="bar2">
+          <button class="link" id="again" type="button">Print it again</button>
+          <button class="link" id="copy" type="button">Copy as text</button>
+          <button class="link" id="restart" type="button">Start over</button>
+          <details class="settings-toggle"><summary>Settings</summary></details>
+          <div class="settings" id="settings" hidden>
+            <div class="tools">
+              <label>You pay a month ($)<input id="price2" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Not on the bill"></label>
+              <div class="checks">
+                <label class="check"><input id="sound" type="checkbox" checked>Printer sound</label>
+                <label class="check"><input id="slow" type="checkbox">Print slowly, for filming</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="printer" id="printer" aria-hidden="true"><span class="slot"></span><i class="led"></i></div>
+    <div class="feed" id="feed">
+      <div class="seg rhead" id="rhead"></div>
+      <div id="secs"></div>
+      <div class="seg zb" id="rfoot"></div>
+    </div>
+  </div>
+  <p class="sample-note" id="tag">Sample receipt. Every artist and song on it is invented.</p>
+</section>
+
+<style>
+/* the torn-off slip, opened: a full screen on a phone, a centred sheet on a computer */
+.view{position:fixed;inset:0;z-index:20;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:16px 16px calc(96px + var(--safe-b));opacity:0;transition:opacity .35s var(--ease)}
+.view[hidden]{display:none}
+.view.on{opacity:1}
+.slip{font-family:var(--mono);color-scheme:light;width:min(100%,560px);margin:0 auto;background:var(--paper);color:var(--ink);padding:30px clamp(20px,5vw,52px) 34px;transform-origin:top left;font-variant-numeric:tabular-nums;
+ -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 8px repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 8px repeat-x,linear-gradient(#000 0 0) 0 50%/100% calc(100% - 14px) no-repeat; /* taste-skill-ignore: torn or scalloped paper edge, a mask, never a visible fill */
+ mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 8px repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 8px repeat-x,linear-gradient(#000 0 0) 0 50%/100% calc(100% - 14px) no-repeat} /* taste-skill-ignore: torn or scalloped paper edge, a mask, never a visible fill */
+.slip h2{font-size:var(--step-head);text-transform:uppercase;margin:6px 0 18px}
+.slip .sum{padding-bottom:18px;margin-bottom:6px;position:relative}
+.slip .sum::after{content:"";position:absolute;left:0;right:0;bottom:0;border-top:4px dotted var(--ink)}
+.slip .det .r-row{padding:3px 0}
+.backbar{position:fixed;left:0;right:0;bottom:0;z-index:21;display:flex;justify-content:center;padding:12px 12px calc(12px + var(--safe-b));pointer-events:none}
+.backbar .btn{pointer-events:auto;width:min(100%,560px);min-height:52px}
+.backbar[hidden]{display:none}
+html.locked,html.locked body{overflow:hidden}
+</style>
+<div class="view" id="view" hidden>
+  <article class="slip" id="slip" role="region" aria-labelledby="slip-h" tabindex="-1">
+    <h2 id="slip-h"></h2>
+    <div class="sum" id="slip-sum"></div>
+    <div class="det" id="slip-det"></div>
+  </article>
+</div>
+<div class="backbar" id="backbar" hidden><button class="btn" type="button" id="back">Back to the receipt</button></div>
+
+<style>
+.sec{max-width:1240px;margin:0 auto;padding:clamp(72px,10vw,140px) 0 0}
+.how-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--m) 18px}
+.how-head h2,.faq h2{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);font-weight:800;letter-spacing:-.03em}
+.arrows{display:none;gap:8px}
+.arrows button{width:36px;height:36px;border-radius:50%;border:0;background:#ffffff14;color:var(--text);font-size:18px;cursor:pointer;transition:background .15s}
+.arrows button:hover{background:#ffffff26}
+@media(min-width:820px){.arrows{display:flex}}
+.bar{display:none}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--m) 8px;scroll-padding-inline:var(--m);scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.step{flex:none;width:min(62vw,230px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border-radius:8px;padding:12px 12px 18px;transition:background .2s}
+.step:hover{background:var(--card2)}
+.step:nth-child(6n+1){--cover:#f06fa8}.step:nth-child(6n+2){--cover:#ff8a5c}.step:nth-child(6n+3){--cover:#b49bc8}.step:nth-child(6n+4){--cover:#4fb7a6}.step:nth-child(6n+5){--cover:#f2c94c}.step:nth-child(6n+6){--cover:#6f9be8}
+.step svg{order:-1;display:block;width:100%;height:auto;aspect-ratio:1;border-radius:6px;margin-bottom:14px}
+.step .sp{display:none}
+.step h3{font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.step p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--sub)}
+</style>
+<section class="sec" id="how" aria-labelledby="how-h">
+  <div class="how-head"><h2 id="how-h">How it works</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous step">&larr;</button><button type="button" id="next" aria-label="Next step">&rarr;</button></div></div>
+  <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+  <div class="row" id="row" tabindex="0" aria-label="Steps, scroll sideways">
+    <div class="step"><h3>Ask for your data</h3><p>Spotify: Account, Privacy settings, then Account data. Apple Music: sign in at privacy.apple.com, tap Request a copy of your data, and pick Apple Media Services.</p><span class="sp" style="--h:120px"></span><svg role="img" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-label="A phone showing the privacy settings page"><use href="#d-phone"/></svg></div>
+    <div class="step"><h3>Wait about five days</h3><p>You get an email when it's ready. Spotify takes about five days; Apple can take a week.</p><span class="sp" style="--h:80px"></span><svg role="img" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-label="A calendar with days crossed off"><use href="#d-wait"/></svg></div>
+    <div class="step"><h3>Download the zip</h3><p>Download the zip from the email. Keep it zipped; there's no need to open it.</p><span class="sp" style="--h:140px"></span><svg role="img" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-label="A zipped folder"><use href="#d-zip"/></svg></div>
+    <div class="step"><h3>Drop it on the receipt</h3><p>The page reads the zip in your browser. Nothing is sent anywhere.</p><span class="sp" style="--h:96px"></span><svg role="img" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-label="A file dropping onto a sheet of paper"><use href="#d-drop"/></svg></div>
+    <div class="step"><h3>Read your year</h3><p>It prints line by line: the clock, the skips, the song you ghosted, the bill.</p><span class="sp" style="--h:132px"></span><svg role="img" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-label="A long printed receipt with a barcode"><use href="#d-receipt"/></svg></div>
+    <div class="step"><h3>Tear off what you want</h3><p>Tap a section to tear it off and see the whole story behind the number.</p><span class="sp" style="--h:88px"></span><svg role="img" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" aria-label="A receipt with one piece torn away"><use href="#d-tear"/></svg></div>
+  </div>
+</section>
+
+<style>
+.reads{margin:clamp(72px,10vw,140px) auto 0;max-width:calc(1240px - 2 * var(--m));width:calc(100% - 2 * var(--m));border-radius:12px;background:#f06fa8;color:#1a0710;height:clamp(500px,70vw,640px);overflow:hidden;display:grid;justify-items:center;padding-top:64px}
+@media(max-width:600px){.reads{width:calc(100% - 24px)}}
+.card{font-family:var(--mono);width:min(90%,600px);background:var(--paper);color:var(--ink);padding:clamp(26px,5vw,52px);transform:rotate(-1.2deg);text-align:center;min-height:900px}
+.card h2{font:800 var(--step-lead)/1.1 var(--mono);text-transform:uppercase}
+.card .list{font-size:var(--step-body);line-height:1.7;margin:18px 0 0}
+.card .never{margin-top:22px;font-size:var(--step-small);color:var(--soft);line-height:1.7}
+.card .never b{color:var(--ink)}
+</style>
+<section class="reads" id="reads" aria-labelledby="reads-h">
+  <div class="card">
+    <h2 id="reads-h">What it reads</h2>
+    <p class="list">Streaming history&nbsp;·&nbsp;Extended streaming history&nbsp;·&nbsp;Searches&nbsp;·&nbsp;Liked songs&nbsp;·&nbsp;Hidden songs&nbsp;·&nbsp;Playlists&nbsp;·&nbsp;Ad labels&nbsp;·&nbsp;Artist segments</p>
+    <p class="list">Apple Music: Play Activity only</p>
+    <p class="list">From each, only the song, the artist, the time and how long it played</p>
+    <p class="never"><b>Your files are never uploaded or saved.</b> They're read in your browser and forgotten when you close the tab.</p>
+    <p class="never"><b>Never opened:</b> your user data, identity, payment details, followers and messages, and every other file in either download. From Spotify's extended history and Apple's Play Activity it never copies IP address, country or device.</p>
+  </div>
+</section>
+
+<style>
+.faq{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:clamp(72px,10vw,140px) var(--m) 0;align-items:start}
+.faq dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 24px;color:var(--sub)}
+.faq dt{font-weight:700;color:var(--text)}.faq dd{margin:0}
+.faq details{background:var(--card);border-radius:8px;margin-bottom:8px;padding:4px 20px;transition:background .15s}
+.faq details:hover{background:var(--card2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;font-weight:700;min-height:56px;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .25s var(--ease);flex:none;margin-right:4px}
+.faq details[open] summary::after{transform:rotate(-135deg)}
+.faq details p{margin:0 0 16px;max-width:62ch;color:var(--sub)}
+.faq .pics{position:relative;margin-bottom:24px;--cover:#b49bc8}
+.faq .pics svg{display:block;width:100%;height:auto;border-radius:12px}
+.faq .pics .tall{aspect-ratio:4/5}
+.faq .pics .sq{position:absolute;width:38%;aspect-ratio:1;right:12px;bottom:-24px;border:6px solid var(--bg);border-radius:12px;--cover:#f06fa8}
+.faq .btn{width:100%;margin-top:20px}
+@media(min-width:860px){.faq{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,80px)}.faq .pics{order:2;margin:0}.faq .pics .tall{aspect-ratio:4/5}.faq .pics .sq{width:33%;right:auto;left:-40px;bottom:-40px}.faq .btn{width:auto}}
+</style>
+<section class="faq" id="questions" aria-labelledby="q-h">
+  <div>
+    <h2 id="q-h">Questions</h2>
+    <dl><dt>Works with</dt><dd>Spotify (account data or extended history) and Apple Music</dd><dt>Needs</dt><dd>The zip and a phone or computer browser</dd><dt>Costs</dt><dd>Nothing</dd></dl>
+    <details><summary>Is my data uploaded or saved?</summary><p>Neither. The zip is opened and worked out inside your browser, in this tab only. None of it is sent to a server or stored on your device or anywhere else, and there are no accounts or cookies. The site only counts anonymous page views (which page, browser and country, through Vercel Web Analytics). If something breaks, it sends an anonymous error report: the kind of error, where in the code, and, if a download didn't match, its file and column names. Never your songs, times, searches or the error's text. Close or reload the tab and your data is gone.</p></details>
+    <details><summary>Does it work with Apple Music?</summary><p>Yes. Sign in at privacy.apple.com, choose Request a copy of your data, pick Apple Media Services, and drop the whole zip when it arrives. If the page is stuck on a spinner, Apple's sign-in is being blocked: open it in Safari, or in a private window with extensions off. <a href="https://support.apple.com/en-us/HT208502">Apple's steps</a>. It reads Apple Music Play Activity.csv: song, artist, time, how long and whether you skipped. Searches, likes and ad labels are Spotify-only, so those sections won't print.</p></details>
+    <details><summary>Can I do this on my phone?</summary><p>Yes. Download the zip from the email on your phone, then tap the slot on the receipt and pick it from Files or Downloads.</p></details>
+    <details><summary>Why are my minutes different from Wrapped?</summary><p>Wrapped counts January 1 to about November 15. This counts everything in your download, right up to the day you asked for it.</p></details>
+    <details><summary>What counts as a play, or a skip?</summary><p>A play is 30 seconds or more. Anything shorter is a skip, and so is anything extended history marks as skipped.</p></details>
+    <details><summary>What time zone does it use?</summary><p>Your device's. Both services store plays in UTC, and the receipt moves them to wherever your phone or computer says you are.</p></details>
+    <details><summary>Some sections are missing on mine</summary><p>A section only prints when there's something to say: no searches you never played, no ghosted song, nothing hidden.</p></details>
+    <button class="btn" type="button" id="pick2">Use my data</button>
+  </div>
+  <div class="pics" aria-hidden="true">
+    <svg class="tall" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><use href="#d-roll"/></svg>
+    <svg class="sq" viewBox="0 0 120 120"><use href="#d-record"/></svg>
+  </div>
+</section>
+</main>
+
+<style>
+.back{max-width:1240px;margin:clamp(96px,12vw,160px) auto 0;padding:40px var(--m) calc(32px + var(--safe-b));border-top:1px solid var(--line)}
+.back .halves{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:700px){.back .halves{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}}
+.back h2{font-size:var(--step-lead);font-weight:800;display:flex;align-items:center;gap:10px}
+.back h2 svg{width:28px;height:28px}
+.back p{margin:10px 0 0;max-width:40ch;color:var(--sub);font-size:var(--step-small)}
+.back .addr{display:grid;gap:2px;align-content:start}
+.back .addr b{font-size:var(--step-small);margin-bottom:6px}
+.back .addr a{min-height:40px;display:flex;align-items:center;color:var(--sub);text-decoration:none;font-size:var(--step-small)}
+.back .addr a:hover{color:var(--text);text-decoration:underline}
+.stamp{display:none}
+.imprint{font-size:var(--step-small);margin:36px 0 0;color:var(--sub)}
+</style>
+<footer class="back" aria-labelledby="bye">
+  <div class="halves">
+    <div>
+      <h2 id="bye"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#f06fa8"/><path d="M10 7h12v16l-2 2-2-2-2 2-2-2-2 2-2-2z" fill="#1a0710"/><rect x="12.5" y="10.5" width="7" height="2" fill="#f06fa8"/><rect x="12.5" y="14.5" width="5" height="2" fill="#f06fa8"/><rect x="12.5" y="18.5" width="6" height="2" fill="#f06fa8"/></svg>Thanks for listening</h2>
+      <p>Made by a maker who builds small electronics and wanted the part of the year Wrapped left off. Keep your receipt.</p>
+    </div>
+    <div class="addr"><b>Get your data</b>
+      <a href="https://www.spotify.com/account/privacy/">Spotify</a>
+      <a href="https://support.apple.com/en-us/HT208502">Apple Music</a>
+    </div>
+    <div class="addr"><b>This page</b>
+      <a href="#how">How it works</a>
+      <a href="#questions">Questions</a>
+      <a href="https://github.com/cupidbity/spotify-wrapped-extended">Source code</a>
+    </div>
+  </div>
+  <p class="imprint">Not made by or affiliated with Spotify or Apple. Your music data is never uploaded or saved.</p>
+</footer>
+
+<style>
+.js .rise>*{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rise.in>*{opacity:1;transform:none}
+.js .rise>*:nth-child(2){transition-delay:80ms}.js .rise>*:nth-child(3){transition-delay:160ms}.js .rise>*:nth-child(4){transition-delay:240ms}
+@media (prefers-reduced-motion:reduce){.js .rise>*{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="src/main.js"></script>
+
+</body>
+</html>

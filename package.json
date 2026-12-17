@@ -1,0 +1,17 @@
+{
+  "name": "wrapped-extended",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "errors": "node scripts/errors.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "source-map-js": "^1.2.1"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  }
+}

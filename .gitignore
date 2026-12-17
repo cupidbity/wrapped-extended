@@ -1,0 +1,27 @@
+# Personal files: never commit these
+# Your Spotify data download (zip or unzipped folder)
+my_spotify_data/
+Spotify Account Data/
+Spotify Extended Streaming History/
+*.zip
+data/
+
+# Personal notes, video plans, scripts
+notes/
+docs/private/
+
+# System and tooling
+.DS_Store
+node_modules/
+
+# Design-skill working files
+.taste-skill/
+.impeccable/
+
+# Build output (Vercel builds it)
+dist/
+
+# Vercel CLI link and pulled secrets (npm run errors)
+.vercel/
+.env.local
+.env*.local
